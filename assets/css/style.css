@@ -220,7 +220,7 @@ h1 em, h2 em, .big-quote em {
 .promo-strip-cta svg { width: 13px; height: 13px; }
 
 /* ---------- hero ---------- */
-.hero { padding: 48px 0 40px; position: relative; }
+.hero { padding: 128px 0 40px; position: relative; }
 .hero-head { text-align: center; width: min(920px, 100% - 32px); margin: 0 auto; }
 .live-pill {
   display: inline-flex; align-items: center; gap: 10px;
@@ -531,7 +531,7 @@ h1 em, h2 em, .big-quote em {
   .promo-strip-wrap { padding: 88px 12px 0; }
   .promo-strip { padding: 12px 18px; gap: 8px; }
   .promo-strip-text { font-size: 12.5px; }
-  .hero { padding-top: 28px; }
+  .hero { padding-top: 104px; }
   .nav .btn-sm { padding: 10px 14px; font-size: 12px; }
   .nav-logo svg { width: 34px; height: 31px; }
   .nav-logo-txt b { font-size: 17px; }
