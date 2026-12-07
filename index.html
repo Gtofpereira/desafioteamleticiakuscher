@@ -501,49 +501,6 @@
   <img alt="">
 </dialog>
 
-<!-- POPUP DESAFIO 21 DIAS -->
-<dialog class="promo-popup" id="promoPopup" aria-label="Desafio 21 Dias">
-  <div class="promo-banner">
-    <button class="promo-close" type="button" aria-label="Fechar">×</button>
-    <div class="promo-banner-scroll">
-    <span class="promo-badge">01 a 21 de dezembro · vagas limitadas</span>
-    <h2 class="promo-title">Desafio <em>21 dias</em></h2>
-    <p class="promo-sub">Treino, dieta e ranking — 21 dias pra provar que você consegue ser constante.</p>
-    <ul class="promo-benefits">
-      <li><svg><use href="#i-check"/></svg>Planilha de treino estratégico</li>
-      <li><svg><use href="#i-check"/></svg>Dieta de emagrecimento</li>
-      <li><svg><use href="#i-check"/></svg>Gym Rats com ranking em tempo real</li>
-      <li><svg><use href="#i-check"/></svg>Grupo exclusivo no WhatsApp</li>
-      <li><svg><use href="#i-check"/></svg>Suporte direto da Leticia</li>
-    </ul>
-    <div class="promo-prize">
-      <div class="promo-prize-row">
-        <span class="promo-prize-chip"><span class="promo-prize-chip-ico">🥇</span> 1º</span>
-        <span class="promo-prize-chip"><span class="promo-prize-chip-ico">🥈</span> 2º</span>
-        <span class="promo-prize-break" aria-hidden="true"></span>
-        <span class="promo-prize-chip"><span class="promo-prize-chip-ico">🥉</span> 3º</span>
-        <span class="promo-prize-chip"><span class="promo-prize-chip-ico">🏅</span> 4º</span>
-        <span class="promo-prize-chip"><span class="promo-prize-chip-ico">🏅</span> 5º</span>
-      </div>
-      <p class="promo-prize-title">🏆 Tem premiação pras 5 primeiras colocadas</p>
-    </div>
-    <p class="promo-timer-label">As inscrições fecham em:</p>
-    <div class="promo-timer" id="promoTimerWrap" aria-label="Contagem regressiva para o início do desafio">
-      <div class="promo-timer-block"><span class="promo-num" id="p-dias">00</span><span class="promo-label">Dias</span></div>
-      <span class="promo-timer-sep" aria-hidden="true">:</span>
-      <div class="promo-timer-block"><span class="promo-num" id="p-horas">00</span><span class="promo-label">Horas</span></div>
-      <span class="promo-timer-sep" aria-hidden="true">:</span>
-      <div class="promo-timer-block"><span class="promo-num" id="p-min">00</span><span class="promo-label">Min</span></div>
-      <span class="promo-timer-sep" aria-hidden="true">:</span>
-      <div class="promo-timer-block"><span class="promo-num" id="p-seg">00</span><span class="promo-label">Seg</span></div>
-    </div>
-    <p class="promo-timer-msg" id="promoTimerMsg"></p>
-    <a class="btn btn-white" href="desafio.html" data-goatcounter-click="desafio-popup">Garantir minha vaga <svg><use href="#i-arrow"/></svg></a>
-    <p class="promo-trust">Com Leticia Kuschel (CBMF) e Bruna Cechinel (CRN10)</p>
-    </div>
-  </div>
-</dialog>
-
 <script src="assets/js/main.js"></script>
 <script>
 // Timer do banner: contagem regressiva até 01/12/2026 00:00 (BRT -03:00)
@@ -603,34 +560,6 @@
   atualizar();
 })();
 
-// Popup do Desafio 21 Dias: abre sozinho, fecha no X, no fundo ou no Esc
-(function () {
-  const popup = document.getElementById('promoPopup');
-  if (!popup) return;
-  const CHAVE = 'lk-popup-desafio-fechado';
-
-  if (!sessionStorage.getItem(CHAVE)) {
-    setTimeout(() => { popup.showModal(); }, 1200);
-  }
-
-  function fechar() {
-    popup.close();
-    sessionStorage.setItem(CHAVE, '1');
-  }
-
-  popup.querySelector('.promo-close').addEventListener('click', fechar);
-  popup.addEventListener('click', (e) => { if (e.target === popup) fechar(); });
-  popup.addEventListener('close', () => {
-    sessionStorage.setItem(CHAVE, '1');
-    if (window.LK_iniciarSequenciaWaBubble) setTimeout(window.LK_iniciarSequenciaWaBubble, 5000);
-  });
-
-  // Se o popup já tinha sido fechado numa visita anterior (não vai abrir de novo
-  // nesta sessão), mostra o balão do WhatsApp depois de um tempinho mesmo assim.
-  if (sessionStorage.getItem(CHAVE) && window.LK_iniciarSequenciaWaBubble) {
-    setTimeout(window.LK_iniciarSequenciaWaBubble, 5000);
-  }
-})();
 </script>
 </body>
 </html>
