@@ -61,17 +61,6 @@
 
 <main>
 
-<!-- FAIXA DISCRETA DESAFIO 21 DIAS -->
-<div class="promo-strip-wrap">
-  <a class="promo-strip reveal" href="desafio.html" data-goatcounter-click="desafio-strip">
-    <span class="promo-strip-info">
-      <span class="promo-strip-text">🔥 Desafio 21 Dias — inscrições abertas</span>
-      <span class="promo-strip-timer" id="stripTimerWrap"><span id="s-dias">00</span>d <span id="s-horas">00</span>h <span id="s-min">00</span>m</span>
-    </span>
-    <span class="promo-strip-cta">Ver desafio <svg><use href="#i-arrow"/></svg></span>
-  </a>
-</div>
-
 <!-- HERO -->
 <section class="hero">
   <div class="hero-head">
@@ -502,64 +491,5 @@
 </dialog>
 
 <script src="assets/js/main.js"></script>
-<script>
-// Timer do banner: contagem regressiva até 01/12/2026 00:00 (BRT -03:00)
-(function () {
-  const ALVO = new Date('2026-12-01T00:00:00-03:00').getTime();
-
-  const els = {
-    dias:  document.getElementById('p-dias'),
-    horas: document.getElementById('p-horas'),
-    min:   document.getElementById('p-min'),
-    seg:   document.getElementById('p-seg'),
-    msg:   document.getElementById('promoTimerMsg'),
-  };
-  const wrap = document.getElementById('promoTimerWrap');
-
-  const stripEls = {
-    dias:  document.getElementById('s-dias'),
-    horas: document.getElementById('s-horas'),
-    min:   document.getElementById('s-min'),
-  };
-  const stripWrap = document.getElementById('stripTimerWrap');
-
-  if (!wrap && !stripWrap) return;
-
-  function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
-
-  function atualizar() {
-    const diff = ALVO - Date.now();
-
-    if (diff <= 0) {
-      if (wrap) wrap.style.display = 'none';
-      if (els.msg) {
-        els.msg.textContent = '🔥 O desafio já começou! Corre e garante sua vaga.';
-        els.msg.style.display = 'block';
-      }
-      if (stripWrap) stripWrap.style.display = 'none';
-      return;
-    }
-
-    const dias  = Math.floor(diff / 86400000);
-    const horas = Math.floor((diff % 86400000) / 3600000);
-    const min   = Math.floor((diff % 3600000) / 60000);
-    const seg   = Math.floor((diff % 60000) / 1000);
-
-    if (els.dias)  els.dias.textContent  = pad(dias);
-    if (els.horas) els.horas.textContent = pad(horas);
-    if (els.min)   els.min.textContent   = pad(min);
-    if (els.seg)   els.seg.textContent   = pad(seg);
-
-    if (stripEls.dias)  stripEls.dias.textContent  = dias;
-    if (stripEls.horas) stripEls.horas.textContent = pad(horas);
-    if (stripEls.min)   stripEls.min.textContent   = pad(min);
-
-    setTimeout(atualizar, 1000);
-  }
-
-  atualizar();
-})();
-
-</script>
 </body>
 </html>
